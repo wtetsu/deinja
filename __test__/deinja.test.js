@@ -152,6 +152,15 @@ test("kuruKanji", () => {
   );
 });
 
+test("ichidanOneKanji", () => {
+  for (const verb of ["見る", "着る", "寝る", "出る", "得る", "煮る", "似る", "経る", "診る", "観る"]) {
+    const stem = verb[0];
+    const endings = ["ませんでした", "ません", "ました", "ます", "ちゃう", "たら", "たり", "られる"];
+    endings.push("そう", "たい", "ない", "なかった", "なければ", "れば", "よう", "ず", "て", "た", "たくなかった");
+    testDeinflections(verb, ...endings.map((ending) => stem + ending));
+  }
+});
+
 test("iku", () => {
   testDeinflections(
     "いく",
