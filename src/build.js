@@ -206,6 +206,9 @@ const ICHIDAN = new Set([
   "レ",
 ]);
 
+// Ichidan verbs whose stem is a single kanji (見る, 着る, 出る...)
+const ICHIDAN_KANJI = new Set([..."見観診看視着寝出得獲煮似経射鋳居"]);
+
 const hasIchidanEnding = (word) => {
   const len = word.length;
   if (len <= 1) {
@@ -213,5 +216,5 @@ const hasIchidanEnding = (word) => {
   }
 
   const s = word.substring(len - 2, len - 1);
-  return ICHIDAN.has(s);
+  return ICHIDAN.has(s) || ICHIDAN_KANJI.has(s);
 };
